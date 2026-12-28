@@ -1,0 +1,6 @@
+-r requirements.txt
+# Rerun the 2-D field solver, surrogates and tests
+scipy>=1.13
+scikit-learn>=1.5
+pytest>=8
+pywin32; sys_platform == "win32"  # CST automation only

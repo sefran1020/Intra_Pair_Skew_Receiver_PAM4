@@ -1,0 +1,10 @@
+MATLAB: 9.14.0.2206163 (R2023a) | PCWIN64 | 2026-12-02 15:25:17
+Criterio Paso B: |COM_MATLAB - COM_Octave| <= 0.025 dB
+
+Canal: Z0d_100_14p25in_2dBpi_meg6_rtf.s4p (tiempo MATLAB: 25.37 s)
+  Caso 1: COM=6.9165 dB (Octave=6.9165 dB, |diff|=0.0000 dB -> CUMPLE) | ERL=43.4785 dB | IL_Nyq=27.9714 dB | VEO=5.6216 mV | DER=4.4504e-17
+  Caso 2: COM=5.6967 dB (Octave=5.6967 dB, |diff|=0.0000 dB -> CUMPLE) | ERL=43.4785 dB | IL_Nyq=27.9714 dB | VEO=3.2814 mV | DER=1.6500e-09
+
+Canal: m6_250mm_lvl4.s4p (tiempo MATLAB: 14.82 s)
+  Caso 1: COM=8.7707 dB (Octave=8.7707 dB, |diff|=0.0000 dB -> CUMPLE) | ERL=37.2024 dB | IL_Nyq=14.1937 dB | VEO=22.6494 mV | DER=4.1598e-48
+  Caso 2: COM=8.4846 dB (Octave=8.4846 dB, |diff|=0.0000 dB -> CUMPLE) | ERL=37.2024 dB | IL_Nyq=14.1937 dB | VEO=15.1028 mV | DER=1.8503e-36

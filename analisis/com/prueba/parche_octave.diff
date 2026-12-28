@@ -1,0 +1,82 @@
+--- COM3p70/com_ieee8023_93a_370.m
++++ prueba/com_ieee8023_93a_370.m
+@@ -420,3 +420,3 @@
+         else
+-            param.delta_y = min(A_s/1000, OP.BinSize);
++            param.delta_y = max(min(A_s/1000, OP.BinSize), 1e-7);
+         end
+@@ -6152,3 +6152,3 @@
+                                             sigma_ISI_ignoreDFE = param.sigma_X*norm([precursors;  far_cursors]);
+-                                            if (20*log10(A_s/sigma_ISI_ignoreDFE) < best_FOM)
++                                            if (real(20*log10(A_s/sigma_ISI_ignoreDFE)) < real(best_FOM))
+                                                 continue
+@@ -6268,3 +6268,3 @@
+                                                 case 1
+-                                                    if (20*log10(A_s/sigma_ISI) < best_FOM)
++                                                    if (real(20*log10(A_s/sigma_ISI)) < real(best_FOM))
+                                                         continue
+@@ -6272,3 +6272,3 @@
+                                                 case 2
+-                                                    if (20*log10(A_s/sigma_ISI) < best_FOM)
++                                                    if (real(20*log10(A_s/sigma_ISI)) < real(best_FOM))
+                                                         break
+@@ -6367,3 +6367,3 @@
+                                             end
+-                                            if (FOM > best_FOM)
++                                            if (real(FOM) > real(best_FOM))
+                                                 best_current_ffegain=param.current_ffegain;
+@@ -7207,3 +7207,3 @@
+                     sigma_ISI_ignoreDFE = param.sigma_X*norm([precursors;  far_cursors]);
+-                    if (20*log10(A_s/sigma_ISI_ignoreDFE) < best_FOM)
++                    if (real(20*log10(A_s/sigma_ISI_ignoreDFE)) < real(best_FOM))
+                         continue
+@@ -7323,3 +7323,3 @@
+                         case 1
+-                            if (20*log10(A_s/sigma_ISI) < best_FOM)
++                            if (real(20*log10(A_s/sigma_ISI)) < real(best_FOM))
+                                 continue
+@@ -7327,3 +7327,3 @@
+                         case 2
+-                            if (20*log10(A_s/sigma_ISI) < best_FOM)
++                            if (real(20*log10(A_s/sigma_ISI)) < real(best_FOM))
+                                 break
+@@ -7422,3 +7422,3 @@
+                     end
+-                    if (FOM > best_FOM)
++                    if (real(FOM) > real(best_FOM))
+                         best_current_ffegain=param.current_ffegain;
+@@ -8089,6 +8089,7 @@
+ 
+-%read the entire file
+-raw_read_data = textscan(fid,'%f %f %f %f %f %f %f %f %f','CollectOutput',true,'CommentStyle','!');
+-raw_column_data=raw_read_data{1};
++%read the entire file  [PARCHE OCTAVE 02-12-2026: lectura independiente de los saltos de linea]
++resto_txt = fread(fid, Inf, '*char')';
+ fclose(fid);
++resto_txt = regexprep(resto_txt, '![^\n]*', '');
++raw_numeros = sscanf(resto_txt, '%f');
+ 
+@@ -8097,18 +8098,7 @@
+ 
+-%find the frequency lines by searching for the right number of NaN
+-a=sum(isnan(raw_column_data),2);
+-if num_ports==3
+-    b=find(a==2);
+-elseif num_ports==1
+-    b=find(a==6);
+-else
+-    b=find(a==0);
+-end
+-
+-num_freq=length(b);
+-
+-%toss out the NaN and reshape into a 2D matrix
+-raw_input = raw_column_data.';
+-raw_input = raw_input(~isnan(raw_input));
+-raw_input = reshape(raw_input,columns,num_freq).';
++if mod(numel(raw_numeros), columns) ~= 0
++    error('Touchstone: %d numeros no es multiplo de %d', numel(raw_numeros), columns);
++end
++num_freq = numel(raw_numeros)/columns;
++raw_input = reshape(raw_numeros, columns, num_freq).';
+ 
