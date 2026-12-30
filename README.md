@@ -100,7 +100,7 @@ The COM source code and its configuration workbook belong to third parties and a
 | --- | --- | --- |
 | Segundo Francisco Segura Altamirano | Universidad Nacional Pedro Ruiz Gallo, Lambayeque, Peru | [0000-0002-0103-7222](https://orcid.org/0000-0002-0103-7222) |
 | Diana Mercedes Castro Cárdenas | Universidad Nacional Pedro Ruiz Gallo, Lambayeque, Peru | [0000-0001-8489-9671](https://orcid.org/0000-0001-8489-9671) |
-| Hans C. Quispe | Universidad Nacional San Luis Gonzaga, Ica, Peru | [0000-0002-7002-5479](https://orcid.org/0000-0002-7002-5479) |
+| Roy Sigueñas Fernández | Universidad Nacional de Jaén, Jaén, Peru | [0000-0002-6205-574X](https://orcid.org/0000-0002-6205-574X) |
 | Dolores Sánchez García | Universidad Nacional Pedro Ruiz Gallo, Lambayeque, Peru | [0000-0001-6902-6231](https://orcid.org/0000-0001-6902-6231) |
 | Merly Liliana Yataco Bernaola | Universidad Nacional San Luis Gonzaga, Ica, Peru | [0000-0002-9874-4758](https://orcid.org/0000-0002-9874-4758) |
 | Lucía Isabel Chamán Cabrera | Universidad Nacional Pedro Ruiz Gallo, Lambayeque, Peru | [0000-0003-2901-1427](https://orcid.org/0000-0003-2901-1427) |
@@ -110,6 +110,6 @@ The COM source code and its configuration workbook belong to third parties and a
 
 Please cite the Zenodo deposit:
 
-> S. F. Segura Altamirano, D. M. Castro Cárdenas, H. C. Quispe, D. Sánchez García, M. L. Yataco Bernaola, L. I. Chamán Cabrera and N. C. Germán Reyes. Receiver-Margin Uncertainty in 53.125-GBd PAM-4 Striplines: Data and Code. Zenodo, 2026. https://doi.org/10.5281/zenodo.25705026
+> S. F. Segura Altamirano, D. M. Castro Cárdenas, R. Sigueñas Fernández, D. Sánchez García, M. L. Yataco Bernaola, L. I. Chamán Cabrera and N. C. Germán Reyes. Receiver-Margin Uncertainty in 53.125-GBd PAM-4 Striplines: Data and Code. Zenodo, 2026. https://doi.org/10.5281/zenodo.25705026
 
 The working copy is on [GitHub](https://github.com/sefran1020/Intra_Pair_Skew_Receiver_PAM4).
